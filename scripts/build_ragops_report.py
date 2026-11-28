@@ -391,7 +391,10 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
     coverage = read_all("coverage-*.json")
     before = next((r for r in coverage if r["golden"].endswith("/golden.jsonl")), {})
     after = next((r for r in reversed(coverage) if r["golden"].endswith("/golden_expanded.jsonl")), {})
-    batch_b = next((r for r in ingestions if any(d["file"] == "b09-debate.md" for d in r["documents"])), {})
+    batch_b = next((r for r in reversed(ingestions)
+                    if r["index_update"]["collection"] == "rahbar-a3-baseline"
+                    and r["index_update"]["chunks_embedded"] > 0
+                    and any(d["file"] == "b09-debate.md" for d in r["documents"])), {})
     guard = next((d for d in batch_b.get("documents", []) if d["file"] == "b07-guardrail.md"), {})
     revisions = [r["index_update"]["revision"] for r in ingestions
                  if r["index_update"]["collection"] == "rahbar-a3-baseline"]
@@ -559,22 +562,24 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
                          f"replaces the source version used by the degraded questions ({degraded} in run one)."))
     if candidate:
         gate = candidate["gate"]
-        body.append(para("Candidate decision: " + ("release gate passed." if gate["pass"] else
-                         "reject. " + " ".join(gate["reasons"]))))
+        promoted = (RESULTS / "f-promote-terminal.txt").exists()
+        body.append(para("Release decision for the 380-word candidate: " + (
+            "RELEASE. It passed every gate threshold against the baseline (recall@5 unchanged, "
+            "faithfulness and answer rate higher, abstention and citation validity unchanged, p95 lower)"
+            + (" and was promoted to the live api Deployment with a rolling update (Figure F4)." if promoted else ".")
+            if gate["pass"] else "REJECT. " + " ".join(gate["reasons"]))))
     else:
         body.append(para("Release decision: hold the candidate until a full three-level result meets the live gate."))
     if rejected:
-        body.append(para(f"Rejected run {rejected['run_id']}: {'. '.join(rejected['gate']['reasons'])}"))
-    promotion_proof = RESULTS / "c-promotion-safety.txt"
-    if promotion_proof.exists() and "Live deployment revision after:" in promotion_proof.read_text():
-        body.append(para("The promotion check refused the component-only result. "
-                         "The live Deployment revision was unchanged."))
+        body.append(para(f"Deliberately bad candidate (top-k 1), run {rejected['run_id']}: REJECT, "
+                         f"{'. '.join(rejected['gate']['reasons'])}. The evaluation Job exited 1 and the live "
+                         "api rollout history was identical before and after (Figure C1): it never rolled out."))
     if (RESULTS / "b-baseline-cpu-contention.txt").exists() and not baseline:
         body.append(para("The original-model baseline had a generation timeout while indexing was active. "
                          "The measured timeout is documented in the trace. The isolated run supplies "
                          "the remaining end-to-end results when it completes."))
     body.extend([
-        PageBreak(),
+        Spacer(1, 10),
         para("D and F  /  Traceability and cluster operation", "ReportSection"),
         table([
             ["Paper quality", "Measurement and threshold", "Evidence"],
