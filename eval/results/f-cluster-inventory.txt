@@ -1,68 +1,73 @@
-NAME                                        READY   STATUS        RESTARTS      AGE
-pod/api-6df879b676-68jzh                    1/1     Running       0             5m36s
-pod/api-7b679bb97-pkkts                     0/1     Terminating   0             29s
-pod/api-candidate-78b994dfc5-c58wf          0/1     Running       0             5m35s
-pod/api-candidate-c48478d89-2x5dt           0/1     Running       1 (10m ago)   28m
-pod/chroma-0                                1/1     Running       1 (10m ago)   30m
-pod/ingest-baseline-1795240344-55j46        0/1     Completed     0             83s
-pod/ingest-candidate-1795240351-57vzz       1/1     Running       0             76s
-pod/ragops-artifacts                        1/1     Running       0             7m38s
-pod/ragops-components-1795240263-c5vt8      0/1     Completed     0             2m44s
-pod/ragops-components-1795240310-xnmqz      0/1     Completed     0             117s
-pod/ragops-coverage-1795238918-tzp2t        0/1     Error         0             25m
-pod/ragops-coverage-1795238969-pt5r8        0/1     Error         0             24m
-pod/ragops-coverage-1795239080-z6r9k        0/1     Completed     0             22m
-pod/ragops-eval-baseline-1795239341-27d4x   0/1     Unknown       0             18m
-pod/redis-7f8448bb6b-hq8dc                  1/1     Running       1 (10m ago)   30m
+faseeh@rahbar:/d/SCD A3/rahbar$ k get all,pvc,configmap,cronjob,job
+NAME                                         READY   STATUS      RESTARTS   AGE
+pod/api-candidate-7767c8899b-4nckk           1/1     Running     0          3m18s
+pod/api-fddcc8c9-xkwkj                       1/1     Running     0          6m23s
+pod/chroma-0                                 1/1     Running     0          55m
+pod/ingest-candidate-1795880243-j4k4z        0/1     Completed   0          18s
+pod/ragops-artifacts                         1/1     Running     0          55m
+pod/ragops-coverage-1795879757-6bfb7         0/1     Error       0          8m23s
+pod/ragops-coverage-1795879772-4dqfq         0/1     Completed   0          8m9s
+pod/ragops-eval-baseline-1795877608-pbt5b    0/1     Error       0          44m
+pod/ragops-eval-baseline-1795878485-7vbct    0/1     Completed   0          29m
+pod/ragops-eval-candidate-1795879402-7qwdh   0/1     Completed   0          14m
+pod/ragops-eval-candidate-1795879969-nkbh7   0/1     Error       0          4m52s
+pod/ragops-eval-observe-1795879621-7wvm6     0/1     Completed   0          10m
+pod/ragops-gate-1795879874-nlr4r             0/1     Completed   0          6m27s
+pod/ragops-gate-1795880072-fj99z             0/1     Completed   0          3m9s
+pod/ragops-gate-1795880077-x8vds             0/1     Error       0          3m3s
+pod/ragops-gate-1795880083-68vn9             0/1     Completed   0          2m58s
+pod/redis-7f8448bb6b-t4pwb                   1/1     Running     0          55m
 
-NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-service/api             ClusterIP   10.106.57.184   <none>        8000/TCP   30m
-service/api-candidate   ClusterIP   10.110.87.247   <none>        8000/TCP   30m
-service/chroma          ClusterIP   10.102.35.85    <none>        8000/TCP   30m
-service/redis           ClusterIP   10.101.31.149   <none>        6379/TCP   30m
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api             ClusterIP   10.105.123.143   <none>        8000/TCP   55m
+service/api-candidate   ClusterIP   10.107.186.123   <none>        8000/TCP   55m
+service/chroma          ClusterIP   10.106.227.173   <none>        8000/TCP   55m
+service/redis           ClusterIP   10.98.240.233    <none>        6379/TCP   55m
 
 NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/api             1/1     1            1           30m
-deployment.apps/api-candidate   0/1     1            0           30m
-deployment.apps/redis           1/1     1            1           30m
+deployment.apps/api             1/1     1            1           55m
+deployment.apps/api-candidate   1/1     1            1           55m
+deployment.apps/redis           1/1     1            1           55m
 
 NAME                                       DESIRED   CURRENT   READY   AGE
-replicaset.apps/api-54994d9cfb             0         0         0       30m
-replicaset.apps/api-6df879b676             1         1         1       5m36s
-replicaset.apps/api-77888d7b46             0         0         0       28m
-replicaset.apps/api-7b679bb97              0         0         0       29s
-replicaset.apps/api-candidate-78b994dfc5   1         1         0       5m35s
-replicaset.apps/api-candidate-c48478d89    1         1         0       28m
-replicaset.apps/api-candidate-f9d74fccc    0         0         0       30m
-replicaset.apps/redis-7f8448bb6b           1         1         1       30m
+replicaset.apps/api-544d4b98c8             0         0         0       55m
+replicaset.apps/api-6fd545b586             0         0         0       6m5s
+replicaset.apps/api-856b6ddfcc             0         0         0       29m
+replicaset.apps/api-candidate-664848b7c5   0         0         0       4m58s
+replicaset.apps/api-candidate-7767c8899b   1         1         1       29m
+replicaset.apps/api-candidate-cd7554f55    0         0         0       55m
+replicaset.apps/api-fddcc8c9               1         1         1       6m23s
+replicaset.apps/redis-7f8448bb6b           1         1         1       55m
 
 NAME                      READY   AGE
-statefulset.apps/chroma   1/1     30m
+statefulset.apps/chroma   1/1     55m
 
 NAME                    SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
-cronjob.batch/reindex   0 3 * * 0   <none>     False     0        <none>          30m
+cronjob.batch/reindex   0 3 * * 0   <none>     False     0        <none>          55m
 
-NAME                                        STATUS     COMPLETIONS   DURATION   AGE
-job.batch/ingest-baseline-1795238719        Failed     0/1           28m        28m
-job.batch/ingest-baseline-1795239012        Failed     0/1           23m        23m
-job.batch/ingest-baseline-1795240344        Complete   1/1           6s         83s
-job.batch/ingest-candidate-1795240351       Running    0/1           76s        76s
-job.batch/ragops-components-1795240263      Complete   1/1           30s        2m44s
-job.batch/ragops-components-1795240310      Complete   1/1           28s        117s
-job.batch/ragops-coverage-1795238918        Failed     0/1           25m        25m
-job.batch/ragops-coverage-1795238969        Failed     0/1           24m        24m
-job.batch/ragops-coverage-1795239080        Complete   1/1           16s        22m
-job.batch/ragops-eval-baseline-1795239341   Failed     0/1           18m        18m
+NAME                                         STATUS     COMPLETIONS   DURATION   AGE
+job.batch/ingest-candidate-1795880243        Complete   1/1           6s         18s
+job.batch/ragops-coverage-1795879757         Failed     0/1           8m23s      8m23s
+job.batch/ragops-coverage-1795879772         Complete   1/1           6s         8m9s
+job.batch/ragops-eval-baseline-1795877608    Failed     0/1           44m        44m
+job.batch/ragops-eval-baseline-1795878485    Complete   1/1           3m26s      29m
+job.batch/ragops-eval-candidate-1795879402   Complete   1/1           2m3s       14m
+job.batch/ragops-eval-candidate-1795879969   Failed     0/1           4m52s      4m52s
+job.batch/ragops-eval-observe-1795879621     Complete   1/1           104s       10m
+job.batch/ragops-gate-1795879874             Complete   1/1           3s         6m27s
+job.batch/ragops-gate-1795880072             Complete   1/1           3s         3m9s
+job.batch/ragops-gate-1795880077             Failed     0/1           3m3s       3m3s
+job.batch/ragops-gate-1795880083             Complete   1/1           3s         2m58s
 
 NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/corpus           Bound    pvc-7b0cfacd-28cd-46c7-85f5-404eec123271   1Gi        RWO            standard       <unset>                 30m
-persistentvolumeclaim/data-chroma-0    Bound    pvc-ebba92c7-6cf6-4d26-817a-b9eb80f5b77d   2Gi        RWO            standard       <unset>                 30m
-persistentvolumeclaim/ragops-results   Bound    pvc-2bd711ca-387b-4e00-a82b-b06951630a25   1Gi        RWO            standard       <unset>                 30m
-persistentvolumeclaim/ragops-traces    Bound    pvc-82a931af-5cb8-4bb4-a40d-0be5e3f07c35   1Gi        RWO            standard       <unset>                 30m
-persistentvolumeclaim/redis-data       Bound    pvc-d2587f81-e65d-4637-9964-0d91aea2795d   1Gi        RWO            standard       <unset>                 30m
+persistentvolumeclaim/corpus           Bound    pvc-95c35638-4292-4741-8f3e-28f2830d939c   1Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/data-chroma-0    Bound    pvc-37324da4-614e-4be2-afb3-f37a18e341ce   2Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/ragops-results   Bound    pvc-517472b2-41fd-48ad-91ab-d7e7e94264c0   1Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/ragops-traces    Bound    pvc-81d0ee1a-f6c0-4a12-84cf-9b4775d320e3   1Gi        RWO            standard       <unset>                 55m
+persistentvolumeclaim/redis-data       Bound    pvc-c0843fac-f59d-4927-92e3-a7bebc89de79   1Gi        RWO            standard       <unset>                 55m
 
 NAME                           DATA   AGE
-configmap/kube-root-ca.crt     1      30m
-configmap/ragops-eval-target   3      30m
-configmap/ragops-gate          1      30m
-configmap/rahbar-config        24     30m
+configmap/kube-root-ca.crt     1      55m
+configmap/ragops-eval-target   3      55m
+configmap/ragops-gate          1      55m
+configmap/rahbar-config        24     55m

@@ -1,0 +1,539 @@
+{
+  "before": "20261128T151127Z-f865a8cb",
+  "after": "20261128T152843Z-5885c920",
+  "before_metrics": {
+    "abstention_correctness": 1.0,
+    "answerable_answer_rate": 0.8,
+    "citation_validity": 1.0,
+    "cosine_gap": 0.4900494242314834,
+    "embedding_ms_per_chunk": 16.86660981249588,
+    "embedding_repeat_max_delta": 0.0,
+    "faithfulness": 0.5,
+    "latency_p50_seconds": 1.9979218505000063,
+    "latency_p95_seconds": 8.708129061699854,
+    "mrr": 0.8833333333333334,
+    "ndcg@5": 0.868268460400594,
+    "paraphrase_cosine_mean": 0.8434406888004966,
+    "pipeline_errors": 0.0,
+    "recall@3": 0.925,
+    "recall@5": 0.95,
+    "unrelated_cosine_mean": 0.3533912645690132
+  },
+  "after_metrics": {
+    "abstention_correctness": 1.0,
+    "answerable_answer_rate": 0.675,
+    "citation_validity": 1.0,
+    "cosine_gap": 0.4900494242314834,
+    "embedding_ms_per_chunk": 13.467170750004698,
+    "embedding_repeat_max_delta": 0.0,
+    "faithfulness": 0.6291208791208791,
+    "latency_p50_seconds": 1.5836673119999887,
+    "latency_p95_seconds": 4.237379709699915,
+    "mrr": 0.5416666666666667,
+    "ndcg@5": 0.5117219727220211,
+    "paraphrase_cosine_mean": 0.8434406888004966,
+    "pipeline_errors": 0.0,
+    "recall@3": 0.525,
+    "recall@5": 0.55,
+    "unrelated_cosine_mean": 0.3533912645690132
+  },
+  "delta": {
+    "abstention_correctness": 0.0,
+    "answerable_answer_rate": -0.125,
+    "citation_validity": 0.0,
+    "cosine_gap": 0.0,
+    "embedding_ms_per_chunk": -3.399439062491183,
+    "embedding_repeat_max_delta": 0.0,
+    "faithfulness": 0.1291208791208791,
+    "latency_p50_seconds": -0.4142545385000176,
+    "latency_p95_seconds": -4.470749351999939,
+    "mrr": -0.3416666666666667,
+    "ndcg@5": -0.3565464876785729,
+    "paraphrase_cosine_mean": 0.0,
+    "pipeline_errors": 0.0,
+    "recall@3": -0.4,
+    "recall@5": -0.3999999999999999,
+    "unrelated_cosine_mean": 0.0
+  },
+  "questions": [
+    {
+      "id": "a3-01",
+      "before_trace": "db0fa83792de4950b6cd01ea667bc7f2",
+      "after_trace": "1b5d8471b47441f484dee556e1c778b4",
+      "before_outcome": "abstained after retry",
+      "after_outcome": "abstained after retry",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-02",
+      "before_trace": "c566f70d98be4602a46d467a7fcb4f0c",
+      "after_trace": "850407ff4e1c48f3be0b3a345aece1f4",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "3.33",
+      "after_answer": "3.33",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-03",
+      "before_trace": "6bf1c1d110ef469b828f5c83e65f5975",
+      "after_trace": "782a53f973ee45a686ccc61655ae1bf6",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "The minimum duration of a Bachelor’s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies.",
+      "after_answer": "The minimum duration of a Bachelor’s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "a3-04",
+      "before_trace": "3ecb6dd9cd5442809dc4591e30517eb1",
+      "after_trace": "3c3524553fd44838912b79e563b76371",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "80%",
+      "after_answer": "70 percent",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-05",
+      "before_trace": "80db54ab83d44da1a358bc76aa715748",
+      "after_trace": "61776cb321694f5c93619841e64b03b8",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "LHR",
+      "after_answer": "LHR",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-06",
+      "before_trace": "16fa4e8a10d2401ebce7da8c7f353e9a",
+      "after_trace": "a1639c189c3149c1b0f817da38bb2899",
+      "before_outcome": "answered after retry",
+      "after_outcome": "answered",
+      "before_answer": "1 year",
+      "after_answer": "more than 1 year",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-07",
+      "before_trace": "5a78027b9891477d8fb47d2aed976e53",
+      "after_trace": "007880c0aec940f5964c204e5f754f2e",
+      "before_outcome": "answered after retry",
+      "after_outcome": "answered",
+      "before_answer": "AI-generated material should be included in submitted work as a quotation, and must be appropriately cited.",
+      "after_answer": "Students should include AI-generated material in submitted work only if it is a verbatim quotation, embedded image, or figure, and they must include images of the prompts they used with the Generative AI tool.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@5": 0.5
+      }
+    },
+    {
+      "id": "a3-08",
+      "before_trace": "635217d7fffa40c1b9de3befef2ff88b",
+      "after_trace": "8fa7c759dc2d4256a4e54863c8f056f0",
+      "before_outcome": "answered after retry",
+      "after_outcome": "answered after retry",
+      "before_answer": "The student must repeat the course in the subsequent semester.",
+      "after_answer": "The student must repeat the course in the subsequent semester.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-09",
+      "before_trace": "3643e0f731604597907139056893be70",
+      "after_trace": "628952407acb45a49545e14dad086320",
+      "before_outcome": "answered after retry",
+      "after_outcome": "answered after retry",
+      "before_answer": "Students are required to maintain 100% attendance in lectures, labs, tutorials, seminars, and discussions as prescribed by the course instructor.",
+      "after_answer": "Students are required to maintain 100% attendance in lectures, labs, tutorials, seminars, and discussions as prescribed by the course instructor.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-10",
+      "before_trace": "0c27a7b91ea642edb1dd91d862983fb6",
+      "after_trace": "09b9459fc75e48faa69e0a4065d03e44",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "2.00",
+      "after_answer": "2.00",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    {
+      "id": "a3-11",
+      "before_trace": "5e5c4aba051a496cb004f35fe4a6a12e",
+      "after_trace": "a3ef91af2a4848b8ad45bb5f4e540d4c",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "Rs. 12,000",
+      "after_answer": "Rs. 13,500",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-12",
+      "before_trace": "644837e2981a4f0193558a44d3ee1b08",
+      "after_trace": "edc87f20107e4cf69ab211a4125eb860",
+      "before_outcome": "answered",
+      "after_outcome": "abstained",
+      "before_answer": "Rs 20,000",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-13",
+      "before_trace": "b3cf5ac8106b4fd79fe240fabaf7e763",
+      "after_trace": "69c40ef20cdf4c33be0e4b01ceadca3a",
+      "before_outcome": "answered",
+      "after_outcome": "abstained",
+      "before_answer": "Rs. 30,000",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-14",
+      "before_trace": "44470e54052a49a79a0a1723750aeecc",
+      "after_trace": "fb232d82409e4b12a0dbe6c237c88b90",
+      "before_outcome": "answered",
+      "after_outcome": "abstained",
+      "before_answer": "Rs. 2,500",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-15",
+      "before_trace": "2e7fd66e4fbe4c27862270979a94bb8e",
+      "after_trace": "8593006ee0fd4dc888ae4cc2862daba0",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-16",
+      "before_trace": "6a29305a5ff64fb9b900f18cb93c0ec5",
+      "after_trace": "952cf0777ce141dc9bd9ef0f892ea230",
+      "before_outcome": "answered after retry",
+      "after_outcome": "answered",
+      "before_answer": "You have to finish your undergraduate program in 4 academic years (8 regular semesters) or 6 years, with the option to extend for one more year with approval from the Statutory Bodies. A B-minus grade corresponds to 2.33 grade points.",
+      "after_answer": "The minimum duration of a Bachelor’s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies. A minimum Cumulative Grade Point Average (CGPA) of 2.00 is required for graduation. B- grade corresponds to 2.67 grade points.",
+      "before_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "after_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "id": "a3-17",
+      "before_trace": "0832d9b036c44e629bacd9bf128473d3",
+      "after_trace": "4760c4bcbe354f9899f84e22e5854f01",
+      "before_outcome": "abstained",
+      "after_outcome": "answered",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The admission charge is not refundable. The tuition fee is not refunded for a withdrawn course.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-18",
+      "before_trace": "a2d026874fe84d619f6fdc17c6054804",
+      "after_trace": "c31cdcba883d4152a2d9a13b80e2a77f",
+      "before_outcome": "answered",
+      "after_outcome": "answered",
+      "before_answer": "If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.",
+      "after_answer": "The student's enrolment will be automatically closed.",
+      "before_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      },
+      "after_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.8772153153380493
+      }
+    },
+    {
+      "id": "a3-19",
+      "before_trace": "8dccbdc6c77849ed83698d854afe9aed",
+      "after_trace": "b13d1c75e94246fc8e2a3309be58fb80",
+      "before_outcome": "answered",
+      "after_outcome": "abstained",
+      "before_answer": "Rs. 7,000",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "after_retrieval": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0
+      }
+    },
+    {
+      "id": "a3-20",
+      "before_trace": "296147f5e4564cf4b6e93801446b200a",
+      "after_trace": "6ca63934799041e4888e794d4b18aa16",
+      "before_outcome": "fallback",
+      "after_outcome": "answered",
+      "before_answer": "I could not produce an answer I can back with the documents right now. Please try again later.",
+      "after_answer": "B- corresponds to 2.67 numeric points, and the minimum CGPA required to stay out of warning under clause 5.4 is 2.00",
+      "before_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      },
+      "after_retrieval": {
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "mrr": 1.0,
+        "ndcg@5": 0.6131471927654584
+      }
+    },
+    {
+      "id": "a3-21",
+      "before_trace": "3fbe2262637e44e89fd6238b9c8e5ab6",
+      "after_trace": "672b7f0812de4ccb891e47651de4853d",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": null,
+      "after_retrieval": null
+    },
+    {
+      "id": "a3-22",
+      "before_trace": "3af1538f93cc4ee7be179941111830d9",
+      "after_trace": "98fb329a52b54b20a95dec6f917d93e8",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": null,
+      "after_retrieval": null
+    },
+    {
+      "id": "a3-23",
+      "before_trace": "c8a07cdefa8040bdabfbaba632151b3e",
+      "after_trace": "40a220151d9f466c88544f3996bc442a",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": null,
+      "after_retrieval": null
+    },
+    {
+      "id": "a3-24",
+      "before_trace": "d5f8b4b610bb471b9d70bd6bb3f9bb76",
+      "after_trace": "b878d6bac0ea40debcfa96d988342050",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": null,
+      "after_retrieval": null
+    },
+    {
+      "id": "a3-25",
+      "before_trace": "10fb57a079004959bb2cbb23734a7706",
+      "after_trace": "4de58530a3a94535aa6cbd8c77ed3a6a",
+      "before_outcome": "abstained",
+      "after_outcome": "abstained",
+      "before_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "after_answer": "The documents I have do not cover this question, so I cannot answer it. Please check with the university office.",
+      "before_retrieval": null,
+      "after_retrieval": null
+    }
+  ],
+  "human_judge_agreement_after": {
+    "human_reviewed": 0,
+    "agreement": null
+  }
+}

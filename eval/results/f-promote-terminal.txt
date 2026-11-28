@@ -1,0 +1,18 @@
+faseeh@rahbar:/d/SCD A3/rahbar$ r3 promote eval/results/evaluation-candidate-20261128T152521Z-e9a5a739.json
+job.batch/ragops-gate-1795879874 created
+kubectl --context rahbar -n rahbar-a3 logs job/ragops-gate-1795879874
+GATE PASS
+deployment.apps/api env updated
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+cronjob.batch/reindex env updated
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout status deploy/api --timeout=180s
+deployment "api" successfully rolled out
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+

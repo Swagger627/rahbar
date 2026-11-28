@@ -1,9 +1,314 @@
-$ kubectl --context rahbar -n rahbar-a3 top pods --containers
+﻿
+--- sample 0 2026-11-28T19:54:29.1948871+05:00 ---
 POD                                     NAME         CPU(cores)   MEMORY(bytes)   
-api-77888d7b46-9bmbb                    api          5m           76Mi            
-api-candidate-c48478d89-2x5dt           api          5m           81Mi            
-api-candidate-f9d74fccc-mbdgn           api          5m           75Mi            
-chroma-0                                chroma       3m           54Mi            
-ragops-artifacts                        files        2m           4Mi             
-ragops-eval-baseline-1795239341-27d4x   evaluation   16m          23Mi            
-redis-7f8448bb6b-hq8dc                  redis        19m          8Mi             
+api-544d4b98c8-qgxr2                    api          8m           79Mi            
+api-candidate-cd7554f55-zrjm9           api          12m          77Mi            
+chroma-0                                chroma       3m           70Mi            
+ragops-artifacts                        files        0m           28Mi            
+ragops-eval-baseline-1795877608-pbt5b   evaluation   31m          24Mi            
+redis-7f8448bb6b-t4pwb                  redis        7m           3Mi             
+--- sample 1 2026-11-28T19:55:29.4099170+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2                    api          3m           80Mi            
+api-candidate-cd7554f55-zrjm9           api          3m           77Mi            
+chroma-0                                chroma       2m           71Mi            
+ragops-artifacts                        files        0m           28Mi            
+ragops-eval-baseline-1795877608-pbt5b   evaluation   0m           23Mi            
+redis-7f8448bb6b-t4pwb                  redis        8m           3Mi             
+--- sample 2 2026-11-28T19:56:29.6615392+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2                    api          4m           79Mi            
+api-candidate-cd7554f55-zrjm9           api          4m           78Mi            
+chroma-0                                chroma       2m           70Mi            
+ragops-artifacts                        files        0m           28Mi            
+ragops-eval-baseline-1795877608-pbt5b   evaluation   1m           23Mi            
+redis-7f8448bb6b-t4pwb                  redis        8m           3Mi             
+--- sample 3 2026-11-28T19:57:29.8719745+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2                    api          24m          83Mi            
+api-candidate-cd7554f55-zrjm9           api          4m           77Mi            
+chroma-0                                chroma       6m           70Mi            
+ragops-artifacts                        files        0m           28Mi            
+ragops-eval-baseline-1795877608-pbt5b   evaluation   3m           25Mi            
+redis-7f8448bb6b-t4pwb                  redis        9m           4Mi             
+--- sample 4 2026-11-28T19:58:30.2110510+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2                    api          3m           83Mi            
+api-candidate-cd7554f55-zrjm9           api          4m           78Mi            
+chroma-0                                chroma       2m           71Mi            
+ragops-artifacts                        files        0m           28Mi            
+ragops-eval-baseline-1795877608-pbt5b   evaluation   0m           25Mi            
+redis-7f8448bb6b-t4pwb                  redis        8m           3Mi             
+--- sample 5 2026-11-28T19:59:30.4371439+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      6m           83Mi            
+api-candidate-cd7554f55-zrjm9   api      3m           78Mi            
+chroma-0                        chroma   2m           71Mi            
+ragops-artifacts                files    0m           28Mi            
+redis-7f8448bb6b-t4pwb          redis    8m           4Mi             
+--- sample 6 2026-11-28T20:00:30.8428302+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      12m          83Mi            
+api-candidate-cd7554f55-zrjm9   api      4m           78Mi            
+chroma-0                        chroma   5m           70Mi            
+ragops-artifacts                files    0m           28Mi            
+redis-7f8448bb6b-t4pwb          redis    8m           3Mi             
+--- sample 7 2026-11-28T20:01:31.3901529+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      4m           83Mi            
+api-candidate-cd7554f55-zrjm9   api      5m           77Mi            
+chroma-0                        chroma   3m           71Mi            
+ragops-artifacts                files    2m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    14m          4Mi             
+--- sample 8 2026-11-28T20:02:31.8677943+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      5m           83Mi            
+api-candidate-cd7554f55-zrjm9   api      6m           77Mi            
+chroma-0                        chroma   3m           71Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    15m          4Mi             
+--- sample 9 2026-11-28T20:03:32.3241463+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      5m           84Mi            
+api-candidate-cd7554f55-zrjm9   api      6m           78Mi            
+chroma-0                        chroma   4m           71Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    14m          5Mi             
+--- sample 10 2026-11-28T20:04:32.6440184+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      7m           84Mi            
+api-candidate-cd7554f55-zrjm9   api      6m           78Mi            
+chroma-0                        chroma   4m           70Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    15m          3Mi             
+--- sample 11 2026-11-28T20:05:33.0072834+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      4m           84Mi            
+api-candidate-cd7554f55-zrjm9   api      5m           77Mi            
+chroma-0                        chroma   3m           70Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    15m          5Mi             
+--- sample 12 2026-11-28T20:06:33.3967026+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      5m           83Mi            
+api-candidate-cd7554f55-zrjm9   api      5m           78Mi            
+chroma-0                        chroma   3m           71Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    15m          4Mi             
+--- sample 13 2026-11-28T20:07:33.9033002+05:00 ---
+POD                             NAME     CPU(cores)   MEMORY(bytes)   
+api-544d4b98c8-qgxr2            api      4m           84Mi            
+api-candidate-cd7554f55-zrjm9   api      5m           78Mi            
+chroma-0                        chroma   4m           70Mi            
+ragops-artifacts                files    0m           29Mi            
+redis-7f8448bb6b-t4pwb          redis    14m          4Mi             
+--- sample 14 2026-11-28T20:08:34.3996894+05:00 ---
+POD                      NAME     CPU(cores)   MEMORY(bytes)   
+chroma-0                 chroma   4m           71Mi            
+ragops-artifacts         files    0m           29Mi            
+redis-7f8448bb6b-t4pwb   redis    16m          4Mi             
+--- sample 15 2026-11-28T20:09:34.8451323+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9                    api          95m          89Mi            
+api-candidate-7767c8899b-fqnk5          api          94m          77Mi            
+chroma-0                                chroma       19m          79Mi            
+ragops-artifacts                        files        0m           29Mi            
+ragops-eval-baseline-1795878485-7vbct   evaluation   25m          24Mi            
+redis-7f8448bb6b-t4pwb                  redis        15m          3Mi             
+--- sample 16 2026-11-28T20:10:35.3314935+05:00 ---
+POD                                     NAME         CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9                    api          25m          89Mi            
+api-candidate-7767c8899b-fqnk5          api          6m           76Mi            
+chroma-0                                chroma       10m          80Mi            
+ragops-artifacts                        files        0m           29Mi            
+ragops-eval-baseline-1795878485-7vbct   evaluation   4m           27Mi            
+redis-7f8448bb6b-t4pwb                  redis        16m          4Mi             
+--- sample 17 2026-11-28T20:11:35.7231482+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      30m          89Mi            
+api-candidate-7767c8899b-fqnk5   api      8m           77Mi            
+chroma-0                         chroma   8m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    15m          3Mi             
+--- sample 18 2026-11-28T20:12:36.2003702+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      19m          89Mi            
+api-candidate-7767c8899b-fqnk5   api      6m           78Mi            
+chroma-0                         chroma   7m           79Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    15m          4Mi             
+--- sample 19 2026-11-28T20:13:36.6558086+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      5m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      5m           77Mi            
+chroma-0                         chroma   4m           80Mi            
+ragops-artifacts                 files    6m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    15m          4Mi             
+--- sample 20 2026-11-28T20:14:37.1249359+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      6m           77Mi            
+chroma-0                         chroma   3m           79Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    15m          4Mi             
+--- sample 21 2026-11-28T20:15:37.6639575+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      5m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      5m           77Mi            
+chroma-0                         chroma   3m           79Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    17m          3Mi             
+--- sample 22 2026-11-28T20:16:38.0712101+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      5m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      6m           78Mi            
+chroma-0                         chroma   5m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    15m          3Mi             
+--- sample 23 2026-11-28T20:17:38.5177825+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      5m           77Mi            
+chroma-0                         chroma   3m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    14m          3Mi             
+--- sample 24 2026-11-28T20:18:38.8915490+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      5m           78Mi            
+chroma-0                         chroma   4m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    14m          3Mi             
+--- sample 25 2026-11-28T20:19:39.1730286+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      5m           77Mi            
+chroma-0                         chroma   3m           79Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    16m          4Mi             
+--- sample 26 2026-11-28T20:20:39.3707674+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      3m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      10m          77Mi            
+chroma-0                         chroma   2m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    7m           3Mi             
+--- sample 27 2026-11-28T20:21:39.5640817+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      3m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      3m           78Mi            
+chroma-0                         chroma   2m           79Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    7m           4Mi             
+--- sample 28 2026-11-28T20:22:39.7704197+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      3m           89Mi            
+api-candidate-7767c8899b-fqnk5   api      3m           78Mi            
+chroma-0                         chroma   2m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    8m           9Mi             
+--- sample 29 2026-11-28T20:23:39.9991520+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      3m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      3m           77Mi            
+chroma-0                         chroma   2m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 30 2026-11-28T20:24:40.2381059+05:00 ---
+POD                                      NAME         CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9                     api          3m           90Mi            
+api-candidate-7767c8899b-fqnk5           api          8m           81Mi            
+chroma-0                                 chroma       4m           80Mi            
+ragops-artifacts                         files        2m           29Mi            
+ragops-eval-candidate-1795879402-7qwdh   evaluation   21m          26Mi            
+redis-7f8448bb6b-t4pwb                   redis        8m           4Mi             
+--- sample 31 2026-11-28T20:25:40.5167742+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      19m          82Mi            
+chroma-0                         chroma   8m           80Mi            
+ragops-artifacts                 files    0m           29Mi            
+redis-7f8448bb6b-t4pwb           redis    9m           4Mi             
+--- sample 32 2026-11-28T20:26:40.8274111+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      5m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      12m          82Mi            
+chroma-0                         chroma   16m          82Mi            
+ragops-artifacts                 files    14m          4Mi             
+redis-7f8448bb6b-t4pwb           redis    9m           4Mi             
+--- sample 33 2026-11-28T20:27:41.0676723+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      4m           90Mi            
+api-candidate-7767c8899b-fqnk5   api      3m           82Mi            
+chroma-0                         chroma   2m           82Mi            
+ragops-artifacts                 files    4m           5Mi             
+redis-7f8448bb6b-t4pwb           redis    7m           3Mi             
+--- sample 34 2026-11-28T20:28:41.3772514+05:00 ---
+POD                                    NAME         CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9                   api          20m          92Mi            
+api-candidate-7767c8899b-fqnk5         api          4m           83Mi            
+chroma-0                               chroma       8m           82Mi            
+ragops-artifacts                       files        0m           4Mi             
+ragops-eval-observe-1795879621-7wvm6   evaluation   16m          28Mi            
+redis-7f8448bb6b-t4pwb                 redis        9m           4Mi             
+--- sample 35 2026-11-28T20:29:41.6398507+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      17m          93Mi            
+api-candidate-7767c8899b-fqnk5   api      4m           82Mi            
+chroma-0                         chroma   8m           82Mi            
+ragops-artifacts                 files    3m           5Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           3Mi             
+--- sample 36 2026-11-28T20:30:41.8559874+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-856b6ddfcc-crwh9             api      7m           94Mi            
+api-candidate-7767c8899b-fqnk5   api      4m           83Mi            
+chroma-0                         chroma   3m           82Mi            
+ragops-artifacts                 files    12m          13Mi            
+redis-7f8448bb6b-t4pwb           redis    9m           9Mi             
+--- sample 37 2026-11-28T20:31:42.0551762+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-fqnk5   api      4m           83Mi            
+chroma-0                         chroma   13m          85Mi            
+ragops-artifacts                 files    13m          4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 38 2026-11-28T20:32:42.2630268+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-fqnk5   api      8m           83Mi            
+api-fddcc8c9-xkwkj               api      80m          72Mi            
+chroma-0                         chroma   5m           85Mi            
+ragops-artifacts                 files    11m          4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           3Mi             
+--- sample 39 2026-11-28T20:33:42.4801542+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-664848b7c5-4vjwq   api      120m         73Mi            
+api-fddcc8c9-xkwkj               api      3m           72Mi            
+chroma-0                         chroma   2m           85Mi            
+ragops-artifacts                 files    1m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 40 2026-11-28T20:34:42.6823177+05:00 ---
+POD                      NAME     CPU(cores)   MEMORY(bytes)   
+api-fddcc8c9-xkwkj       api      3m           72Mi            
+chroma-0                 chroma   10m          82Mi            
+ragops-artifacts         files    0m           4Mi             
+redis-7f8448bb6b-t4pwb   redis    8m           3Mi             
+--- sample 41 2026-11-28T20:35:42.8975234+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-4nckk   api      69m          70Mi            
+api-fddcc8c9-xkwkj               api      3m           72Mi            
+chroma-0                         chroma   4m           82Mi            
+ragops-artifacts                 files    2m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 42 2026-11-28T20:36:43.1239104+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-4nckk   api      4m           71Mi            
+api-fddcc8c9-xkwkj               api      3m           72Mi            
+chroma-0                         chroma   2m           82Mi            
+ragops-artifacts                 files    2m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 43 2026-11-28T20:37:43.3181938+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-4nckk   api      3m           71Mi            
+api-fddcc8c9-xkwkj               api      5m           73Mi            
+chroma-0                         chroma   8m           82Mi            
+ragops-artifacts                 files    9m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           3Mi             

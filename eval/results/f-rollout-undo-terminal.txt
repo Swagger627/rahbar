@@ -1,12 +1,23 @@
-$ kubectl --context rahbar -n rahbar-a3 set env deploy/api CHROMA_COLLECTION=rahbar-a3-missing-drill
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+
+faseeh@rahbar:/d/SCD A3/rahbar$ k set env deploy/api CHROMA_COLLECTION=rahbar-a3-missing-drill
 deployment.apps/api env updated
-$ kubectl --context rahbar -n rahbar-a3 rollout status deploy/api --timeout=25s
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout status deploy/api --timeout=35s
 Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
 error: timed out waiting for the condition
-$ kubectl --context rahbar -n rahbar-a3 rollout undo deploy/api
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout undo deploy/api
 Warning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
 deployment.apps/api rolled back
-$ kubectl --context rahbar -n rahbar-a3 rollout status deploy/api --timeout=120s
-Waiting for deployment spec update to be observed...
-Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout status deploy/api --timeout=120s
 deployment "api" successfully rolled out
+faseeh@rahbar:/d/SCD A3/rahbar$ k get pods -l app=api
+NAME                             READY   STATUS        RESTARTS   AGE
+api-6fd545b586-hcn77             0/1     Terminating   0          35s
+api-candidate-7767c8899b-4nckk   1/1     Running       0          2m6s
+api-fddcc8c9-xkwkj               1/1     Running       0          5m11s

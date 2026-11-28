@@ -96,7 +96,7 @@ def test_request_uses_the_configured_model_url_temperature_and_schema(
     body = sent[0]
     assert body["url"] == "http://ollama.test:11434/api/chat"
     assert body["model"] == "llama3.2:3b" and body["stream"] is False
-    assert body["options"] == {"temperature": 0.2}
+    assert body["options"] == {"temperature": 0.2, "num_predict": 1024}
     assert body["format"] == Answer.model_json_schema()        # constrained to Answer
 
 

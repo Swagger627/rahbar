@@ -59,7 +59,11 @@ class OllamaProvider:
         if problem:
             messages.append(retry_message(problem, passages))
         url = self.settings.ollama_url.rstrip("/") + "/api/chat"
-        options: dict[str, float | int] = {"temperature": self.settings.temperature}
+        options: dict[str, float | int] = {"temperature": self.settings.temperature,
+                                           # A valid Answer is well under 1024 tokens; without a cap, a
+                                           # reply that never satisfies the JSON grammar generates until
+                                           # the request timeout instead of failing into the retry path.
+                                           "num_predict": 1024}
         if self.settings.seed is not None:
             options["seed"] = self.settings.seed
         schema = Answer.model_json_schema()

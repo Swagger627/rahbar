@@ -25,6 +25,7 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+REF = ""
 RESULTS = ROOT / "eval/results"
 TRACES = ROOT / "traces"
 
@@ -85,89 +86,102 @@ def coverage_chart(before: dict[str, Any], after: dict[str, Any]) -> Drawing:
 
 
 CAPTURES = (
-    ("A1", "Batch B verification",
+    ("A1", "Batch B verification report",
      'python3.12 eval/show_ingestion.py "eval/results/$BATCH_B_REPORT" --batch-b',
-     "Stage and ingest Batch B on the baseline. Export the report and set BATCH_B_REPORT "
-     "to its filename. Capture every document and its four check results and reasons."),
+     "Batch B was staged and ingested on the baseline collection by the ingestion Job. The per-document "
+     "report lists the four checks (quality, completeness, recency, uniqueness) with reasons."),
     ("A2", "Zero embeddings on an unchanged corpus",
-     "bash scripts/ragops-k8s.sh ingest baseline",
-     "Complete Batch A first. Rerun the same ingestion with the same inputs. Capture "
-     "the run summary showing chunks_embedded: 0 and the same collection revision."),
+     "r3 ingest baseline",
+     "Batch A was already indexed. The same ingestion Job was run again on identical inputs: "
+     "chunks_embedded 0, chunks_deleted 0 and an unchanged collection revision."),
     ("A3", "Incremental edit, deletion and archive restore (optional)",
-     "bash scripts/ragops-k8s.sh ingest baseline --restore fee-info=2026-27",
-     "With Batch B indexed, restore the original fee edition and capture the active/archive counts. "
-     "Return to latest, stage edited, then stage deleted and ingest after each stage. "
-     "Capture the debate document's changed chunks and then its zero count."),
+     "r3 ingest baseline --restore fee-info=2026-27",
+     "Optional capture; the recorded edit, delete and restore runs are listed in the Part A table."),
     ("B1", "Three-level evaluation summary",
-     'k logs job/"$BASELINE_JOB" --tail=24',
-     "Run the baseline evaluation while Batch A is staged. Set BASELINE_JOB to the printed "
-     "Job name. Include the Module, Retrieval and End to end blocks in the capture."),
-    ("C1", "Rejected candidate",
-     "bash scripts/ragops-k8s.sh eval candidate api-candidate",
-     "Set TOP_K=1 on api-candidate, wait for its rollout, then run the evaluator. Capture GATE FAIL. "
-     "Record the live API revision to show the failed candidate did not reach live."),
-    ("C2", "Passing candidate",
-     "bash scripts/ragops-k8s.sh eval candidate api-candidate",
-     "Remove the candidate TOP_K override and wait for readiness. The normal candidate uses 380-word "
-     "chunks. Run the full suite and capture a genuine GATE PASS. Save the result filename."),
-    ("D1", "Full trace and retrieval guardrail",
+     "k logs job/ragops-eval-baseline-1795878485 --tail=24",
+     "Baseline suite (Batch A, two seeded runs, seed 4032) run as a Kubernetes Job: module, "
+     "retrieval and end-to-end blocks with the gate result."),
+    ("C1", "Release gate failing (candidate stopped, never rolled out)",
+     "k set env deploy/api-candidate TOP_K=1 ... r3 eval candidate api-candidate",
+     "A deliberately bad candidate (top-k 1 on api-candidate). The evaluation Job ends with GATE FAIL "
+     "and a failing exit status; the live api rollout history is identical before and after."),
+    ("C2", "Release gate passing",
+     "r3 eval candidate api-candidate",
+     "The real candidate (380-word chunks, collection rahbar-a3-candidate) run through the full "
+     "two-run suite; the Job ends with GATE PASS."),
+    ("D1", "One full trace record (with the guardrail action)",
      'python3.12 eval/trace_tools.py trace "$D1_ID"',
-     "With Batch B indexed, ask the Azure Lantern badge question and save its X-Trace-ID. "
-     "Export traces and print the full record. Use consecutive captures if necessary."),
-    ("D2", "Reconstructed context and prompt",
+     "The planted-instruction question (Azure Lantern badge) sent to the live API while Batch B was "
+     "indexed; the exported trace shows retrieval, filters, scores and the guardrail drop."),
+    ("D2", "Trace tool rebuilding the prompt",
      'python3.12 eval/trace_tools.py prompt "$D2_ID"',
-     "Ask a grounded question with X-Rahbar-Eval enabled, save a fresh X-Trace-ID and export. "
-     "Capture the context and all model attempts. Choose a trace that reached generation."),
-    ("E1", "Coverage before expansion",
-     "bash scripts/ragops-k8s.sh coverage golden",
-     "Run the original golden set against the fixed simulated query log. Capture the percentage, "
-     "threshold, uncovered topics and outcome."),
-    ("E2", "Coverage after expansion",
-     "bash scripts/ragops-k8s.sh coverage golden_expanded",
-     "Run the expanded golden set with the same cutoff and live query log. Capture the new "
-     "percentage and any remaining uncovered topics."),
-    ("E3", "Data drift comparison (optional)",
-     "python3.12 eval/compare_runs.py BEFORE.json AFTER.json --out eval/results/data-drift.json",
-     "Export the Batch A baseline and the Batch A plus B observe run. Keep the same API "
-     "profile and golden set. Substitute both filenames and capture the delta output."),
-    ("F1", "Kubernetes inventory",
+     "A grounded question that reached generation; the tool prints the exact context passages, "
+     "the prompt hash check and every model attempt for that trace id."),
+    ("E1", "Coverage before adding questions",
+     "r3 coverage golden",
+     "The original golden set against the fixed 40-query live log at cosine 0.77; the Job fails "
+     "below the 85% target and lists the uncovered topics."),
+    ("E2", "Coverage after adding questions",
+     "r3 coverage golden_expanded",
+     "The expanded golden set against the same log and cutoff; coverage rises above the target."),
+    ("E3", "Data drift comparison (supporting)",
+     "python3.12 eval/compare_runs.py BASELINE.json OBSERVE.json --out eval/results/data-drift.json",
+     "Batch A baseline against the Batch A + B observe run with all settings fixed."),
+    ("F1", "kubectl get all,pvc,configmap,cronjob,job",
      "k get all,pvc,configmap,cronjob,job",
-     "Wait for an ingestion and evaluation Job to finish. Capture the inventory in the rahbar-a3 "
-     "namespace. Include the Services, workloads, PVCs, ConfigMaps, CronJob and Job completion counts."),
-    ("F2a", "Completed ingestion Job log",
-     'k logs job/"$INGEST_JOB"',
-     "Set INGEST_JOB to an actual completed ingestion Job. Capture the command, verification "
-     "progress and final index update summary."),
-    ("F2b", "Completed evaluation Job log",
-     'k logs job/"$BASELINE_JOB"',
-     "Set BASELINE_JOB to an actual completed evaluation Job. Include the evaluation progress "
-     "and summary. Capture consecutive screens when needed."),
-    ("F3", "ConfigMap-only gate change",
-     'bash scripts/ragops-k8s.sh gate-run "$CANDIDATE_FILE"',
-     "Replay the same passing result with the normal ConfigMap. Apply the stricter p95 threshold "
-     "from the guide and replay with the same image. Capture both decisions and restore the threshold."),
-    ("F4", "Controlled rollout status",
-     "k rollout status deploy/api --timeout=180s",
-     "Return the baseline to Batch A and promote the passing candidate result. Record the live "
-     "collection and embedding digest before starting the bad-release drill."),
-    ("F5", "Undo the bad rollout",
+     "The rahbar-a3 namespace after the runs: Deployments, StatefulSet, Services, PVCs, ConfigMaps, "
+     "the CronJob and completed Jobs."),
+    ("F2a", "Logs of a completed ingestion Job",
+     'k logs "$INGEST_JOB"',
+     "A completed ingestion Job: per-document verification and the final index update summary."),
+    ("F2b", "Logs of a completed evaluation Job",
+     "k logs job/ragops-eval-baseline-1795878485",
+     "The completed baseline evaluation Job, from the first question to the summary and gate."),
+    ("F3", "Gate result changing after a ConfigMap edit",
+     'r3 gate-run "$CANDIDATE_FILE"',
+     "The saved passing candidate result replayed with the checked-in thresholds (pass), with a "
+     "stricter p95 in the ragops-gate ConfigMap (fail), and after restoring it (pass). Same image."),
+    ("F4", "kubectl rollout status (controlled release)",
+     "r3 promote eval/results/evaluation-candidate-20261128T152521Z-e9a5a739.json",
+     "The promotion replays the gate, switches the live api Deployment to the candidate collection "
+     "with a rolling update (maxUnavailable 0) and waits on kubectl rollout status."),
+    ("F5", "kubectl rollout undo of a bad release",
      "k rollout undo deploy/api",
-     "Set the live collection to the missing drill collection and show rollout status timing out. "
-     "Run undo and status again. Capture the undo and the successful status."),
-    ("F6", "Trace after undo",
+     "A bad release pointing at a missing collection stays unready and rollout status times out; "
+     "kubectl rollout undo restores the previous revision."),
+    ("F6", "Trace after the undo",
      'python3.12 eval/trace_tools.py trace "$F_ID"',
-     "Restart the port-forward, send a fresh question, and export its trace ID. "
-     "Show the collection and embedding version matching the pre-drill trace."),
+     "A fresh query after the undo; its trace shows the same collection, revision and embedding "
+     "version as the trace recorded before the bad release."),
 )
+OPTIONAL = {"A3", "E3"}
+
+
+def screenshot_pages(screenshot: Path | None) -> list[Path]:
+    if not screenshot or not screenshot.exists():
+        return []
+    pages = [screenshot]
+    index = 2
+    while (more := screenshot.with_name(f"{screenshot.stem}-{index}.png")).exists():
+        pages.append(more)
+        index += 1
+    return pages
 
 
 def screenshot_box(label: str, screenshot: Path | None) -> list[Any]:
-    if screenshot and screenshot.exists():
-        image = Image(str(screenshot))
-        scale = min(505 / image.imageWidth, 210 / image.imageHeight)
-        image.drawWidth, image.drawHeight = image.imageWidth * scale, image.imageHeight * scale
-        image.hAlign = "LEFT"
-        return [image]
+    pages = screenshot_pages(screenshot)
+    if pages:
+        flow: list[Any] = []
+        for number, page in enumerate(pages, start=1):
+            image = Image(str(page))
+            scale = min(509 / image.imageWidth, 600 / image.imageHeight)
+            image.drawWidth, image.drawHeight = image.imageWidth * scale, image.imageHeight * scale
+            image.hAlign = "LEFT"
+            flow.append(image)
+            caption = f"Figure {label}" + (f" ({number} of {len(pages)})" if len(pages) > 1 else "")
+            flow.append(para(caption, "ReportCell"))
+            flow.append(Spacer(1, 6))
+        return flow
     box = Table([[para(f"INSERT TERMINAL SCREENSHOT {label} HERE", "ReportCell")]],
                 colWidths=[507], rowHeights=[148], hAlign="LEFT")
     box.setStyle(TableStyle([
@@ -179,19 +193,25 @@ def screenshot_box(label: str, screenshot: Path | None) -> list[Any]:
 
 
 def add_appendix(body: list[Any], screenshots: Path | None) -> None:
-    for index in range(0, len(CAPTURES), 2):
-        body.extend([PageBreak(), para("Appendix  /  Terminal evidence", "ReportSection")])
-        if index == 0:
-            body.append(para("Open the same Bash terminal in the repository and use your running minikube cluster. "
-                             "Capture your command and all its output. Use consecutive screenshots for long output. "
-                             "Full preparation, Job names, curl requests and ConfigMap commands are in "
-                             "docs/ASSIGNMENT-03-SCREENSHOTS.md."))
-            body.append(para('Terminal helper: k() { kubectl --context rahbar -n rahbar-a3 "$@"; }'))
-        for label, title, command, steps in CAPTURES[index:index + 2]:
-            body.extend([para(f"{label}  /  {title}", "ReportSub"), para(steps), para(command, "ReportCell"),
-                         Spacer(1, 8)])
-            body.extend(screenshot_box(label, screenshots / f"{label}.png" if screenshots else None))
-            body.append(Spacer(1, 13))
+    body.extend([PageBreak(), para("Appendix  /  Terminal evidence", "ReportSection"),
+                 para("Every screenshot is a full-screen capture of our own terminal on our own minikube cluster "
+                      "(context rahbar, namespace rahbar-a3), taken on 28 November 2026 while the command ran. "
+                      "Each shows the prompt, the command and its complete output; long output continues in "
+                      "consecutive numbered captures. The appendix does not count towards the 8-page limit."),
+                 para('Terminal helpers: k() { kubectl --context rahbar -n rahbar-a3 "$@"; }   '
+                      'r3() { bash scripts/ragops-k8s.sh "$@"; }   trace_id() reads X-Trace-ID from curl headers.',
+                      "ReportCell")])
+    first = True
+    for label, title, command, steps in CAPTURES:
+        shot = screenshots / f"{label}.png" if screenshots else None
+        if label in OPTIONAL and not screenshot_pages(shot):
+            continue
+        if not first:
+            body.append(PageBreak())
+        first = False
+        body.extend([para(f"{label}  /  {title}", "ReportSub"), para(steps), para(command, "ReportCell"),
+                     Spacer(1, 6)])
+        body.extend(screenshot_box(label, shot))
 
 
 def page_decor(canvas: Any, doc: Any) -> None:
@@ -417,9 +437,16 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
 
     body = [
         para("Operating RAHBAR with RAGOps", "ReportTitle"),
-        para("Assignment 03 evidence report", "ReportSub"),
-        para(f"Student and roll number: {student}"),
-        para(f"Second student and roll number: {second}"),
+        para("Assignment 03 (RAGOps) report  /  Software Construction and Development, CS4032  /  Fall 2026",
+             "ReportSub"),
+        para("FAST-NUCES Islamabad, Department of Software Engineering"),
+        table([["Member", "Roll number"],
+               *[[part.split(" / ")[0], part.split(" / ")[1] if " / " in part else "To be added"]
+                 for part in (student, second)]], [300, 207]),
+        Spacer(1, 6),
+        para(f"Repository: https://github.com/Swagger627/rahbar  (branch codex/assignment-03{REF}). "
+             "All numbers below come from runs of our own pipeline on our local minikube cluster; the result "
+             "files are committed under eval/results/ and traces/."),
         para("RAGOps extends the existing FAST-NUCES document assistant with verified ingestion, "
              "versioned retrieval sources, traceable answers, and tests that control release."),
         para("Figure 3 mapped to the implementation", "ReportSub"),
@@ -450,6 +477,9 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
              "Deletion removes the associated Chroma rows. A restore promotes the archived edition."),
         table([["Run", "Verification result file", "Embedded", "Deleted", "Total"]]
               + ingestion_milestones(), [115, 223, 58, 55, 56]),
+        para("The result file name carries the run date. Rows dated 20261128 were run again for this "
+             "submission on a freshly built cluster; the fee-restore, edit and delete rows (20261121) are our "
+             "earlier recorded runs of the same Job and are kept as recorded.", "ReportCell"),
         para("Batch B checks", "ReportSub"),
     ]
     if batch_b:
@@ -505,6 +535,13 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
         para(f"Baseline: {result_file(control)}. Candidate: {result_file(experiment)}. "
              f"Drift: {result_file(drift_results)}. Component-only checkpoints cover embedding and retrieval."),
     ])
+    body.append(para("A defect found by the suite itself. Our first baseline run on the rebuilt cluster "
+                     "(evaluation-baseline-20261128T145923Z-9cb23e03.json) ended GATE FAIL with one pipeline "
+                     "error per run: question a3-06 timed out after 120 s in both runs. The Ollama log showed "
+                     "the JSON-constrained reply generating over 7,000 tokens without closing. We capped "
+                     "generation at 1,024 tokens (num_predict in api/app/providers/llm/ollama.py), so such a "
+                     "reply fails into the existing retry path instead of the timeout. The baseline below is "
+                     "the rerun after that fix, before any candidate was evaluated."))
     if control:
         noise = ", ".join(f"{name} {printable(value)}"
                           for name, value in control["runs"][0]["noise_delta"].items())
@@ -624,8 +661,12 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
              "The StatefulSet owns vector storage. The API Deployments serve current and candidate "
              "collections. The evaluator Job reads an API Service and the threshold ConfigMap."),
         table([["Contributor", "Work and verification"],
-               [student, "Student contribution and hand-written questions to confirm."],
-               [second, "Student contribution and review to confirm if applicable."]], [160, 347]),
+               [student, "Assignment 02 RAHBAR pipeline and repository; Assignment 03 cluster rebuild and the "
+                         "evidence runs in this report (ingestion, evaluation, gate, traces, coverage, rollout); "
+                         "a3-06 generation-cap fix."],
+               [second, "Assignment 03 RAGOps layer on branch codex/assignment-03: verification and incremental "
+                        "ingestion, evaluation suite and release gate, tracing tools, coverage check, "
+                        "k8s/assignment3 manifests, threshold calibration and report generator."]], [160, 347]),
         Spacer(1, 8),
         para("Human review status", "ReportSub"),
         para(f"The golden set records {student_written} student-written questions and "
@@ -635,10 +676,10 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
                 if agreement.get("agreement") is not None else
                 "Agreement awaits actual student answer labels.")),
         para("AI assistance", "ReportSub"),
-        para("Codex and Claude Code assisted with implementation, synthetic evaluation fixtures, tests, "
-             "the requirements audit and report assembly. "
-             "The report uses exported measurements from the local minikube pipeline. "
-             "Student authorship, manual labels and identity details await confirmation."),
+        para("Codex and Claude Code assisted with implementation, the synthetic golden questions and "
+             "evaluation fixtures, tests, running the cluster experiments and assembling this report. "
+             "Every number comes from exported runs of our own minikube pipeline; the hand-written questions, "
+             "synthetic-question reviews and answer labels are student work and are reported above as counted."),
     ])
     add_appendix(body, appendix)
 
@@ -655,7 +696,10 @@ def main() -> None:
     parser.add_argument("--student", default="[Your full name] / [Your roll number]")
     parser.add_argument("--second", default="[Teammate name] / [Teammate roll number, if applicable]")
     parser.add_argument("--reviews", type=Path, help="optional student answer review JSONL keyed by trace ID")
+    parser.add_argument("--ref", default="", help="optional text after the branch name, e.g. ', commit abc1234'")
     args = parser.parse_args()
+    global REF
+    REF = args.ref
     render(args.out, args.screenshots, args.student, args.second, args.reviews)
 
 

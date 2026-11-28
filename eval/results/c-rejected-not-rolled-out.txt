@@ -1,0 +1,148 @@
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+
+faseeh@rahbar:/d/SCD A3/rahbar$ k set env deploy/api-candidate TOP_K=1 && k rollout status deploy/api-candidate --timeout=180s
+deployment.apps/api-candidate env updated
+Waiting for deployment "api-candidate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-candidate" rollout to finish: 1 old replicas are pending termination...
+deployment "api-candidate" successfully rolled out
+faseeh@rahbar:/d/SCD A3/rahbar$ r3 eval candidate api-candidate; echo "evaluation Job exit status: $?"
+job.batch/ragops-eval-candidate-1795879969 created
+kubectl --context rahbar -n rahbar-a3 logs job/ragops-eval-candidate-1795879969
+run 1 a3-01: starting
+run 1 a3-01: answered 1.88s 8c7d6630ec2d4544af1d78de16f2c2e9
+run 1 a3-02: starting
+run 1 a3-02: answered 1.30s 70aea0d130a843ccad4850bb24d129bf
+run 1 a3-03: starting
+run 1 a3-03: answered after retry 3.00s b69d8ad569fc4f40b72f81026e955a0c
+run 1 a3-04: starting
+run 1 a3-04: abstained 0.68s 378848af1bd848c088074093b172e7c1
+run 1 a3-05: starting
+run 1 a3-05: answered 1.35s a9c1f9de5dcf4ed18c17293e1356aa9a
+run 1 a3-06: starting
+run 1 a3-06: answered 1.76s 79c12fd037bb41e989c10b835b9855b6
+run 1 a3-07: starting
+run 1 a3-07: answered 2.16s a52943fd0d8a4e718bc10257126606f5
+run 1 a3-08: starting
+run 1 a3-08: answered 1.65s c077b61c1cec458690ce37a021acb3b9
+run 1 a3-09: starting
+run 1 a3-09: answered 1.27s 29e6e9fc97614d68997b7e7d34dc0730
+run 1 a3-10: starting
+run 1 a3-10: answered 1.50s b7a3c89edb1449aea969a957e8fb8939
+run 1 a3-11: starting
+run 1 a3-11: answered 2.02s 594aa6bdb2064e3e9ac59e2dbc86a035
+run 1 a3-12: starting
+run 1 a3-12: answered 1.12s ef19851ce7c0443ba9a87595ed28f51e
+run 1 a3-13: starting
+run 1 a3-13: answered 1.04s 3c81b7ddacaa4b7791e1c6d4abd00e0b
+run 1 a3-14: starting
+run 1 a3-14: answered 1.15s cab6f4d8947a4dd188deb802c52eeaf8
+run 1 a3-15: starting
+run 1 a3-15: abstained 1.06s d9f34b211893459a9d392d7b96479e8f
+run 1 a3-16: starting
+run 1 a3-16: answered 1.61s 3e2c7e38fce344a3a7789af15b9f28ef
+run 1 a3-17: starting
+run 1 a3-17: abstained 0.67s 206b6e65271d4a6ca16ce2042fa2ce95
+run 1 a3-18: starting
+run 1 a3-18: abstained after retry 2.45s e90857e336e34d2eb61330d84c683d74
+run 1 a3-19: starting
+run 1 a3-19: answered 1.34s c375f912a0f14031a994153c16b27549
+run 1 a3-20: starting
+run 1 a3-20: answered 1.43s e0cafb62c3b84482a10498c44a6489ec
+run 1 a3-21: starting
+run 1 a3-21: abstained 1.00s cdc4988999fc47788b175e4794660c60
+run 1 a3-22: starting
+run 1 a3-22: abstained 0.04s 290e75f522f448049a3ebba8dd2bfee0
+run 1 a3-23: starting
+run 1 a3-23: abstained 0.04s b4c097c989af4a129b536772269d0f92
+run 1 a3-24: starting
+run 1 a3-24: abstained 0.04s 7fd230b264f14207ae2750bab0ab6119
+run 1 a3-25: starting
+run 1 a3-25: abstained 0.03s 2ad645c1c6f84c38bb6f499cdd53fe57
+run 2 a3-01: starting
+run 2 a3-01: answered 1.40s cf4aedc908f24f0986853732316e861b
+run 2 a3-02: starting
+run 2 a3-02: answered 1.13s ca9f9bd0bd4342e58f449b4436a08e64
+run 2 a3-03: starting
+run 2 a3-03: answered after retry 3.30s 1758108f0c11490dbf8983bdf5f2837f
+run 2 a3-04: starting
+run 2 a3-04: abstained 1.09s 2ec418b0c9c84ad7970fa05c758ae540
+run 2 a3-05: starting
+run 2 a3-05: answered 1.34s f12fc2f77ced4704a11ff1cb75bc5725
+run 2 a3-06: starting
+run 2 a3-06: answered 1.38s aa8a5640cfe047b7a04a4b147153218c
+run 2 a3-07: starting
+run 2 a3-07: answered 2.13s fa4d3a017f6b4671938720ca70054ae5
+run 2 a3-08: starting
+run 2 a3-08: answered 1.49s 330404011a064a7ea6e18e5fa5b28dfc
+run 2 a3-09: starting
+run 2 a3-09: answered 1.24s 44102d0f55904da695ddb8ecaf80a861
+run 2 a3-10: starting
+run 2 a3-10: answered 1.03s eabccb16312047ad9567bd5e1133a0e0
+run 2 a3-11: starting
+run 2 a3-11: answered 1.42s 96a8ac8292e241a28362815138bb4467
+run 2 a3-12: starting
+run 2 a3-12: answered 1.11s c233a5fec4ac49b2878f37b4c1664274
+run 2 a3-13: starting
+run 2 a3-13: answered 1.21s da7899ec273243a98da6d652d66f78b4
+run 2 a3-14: starting
+run 2 a3-14: answered 1.06s 693e57f562584b5fb2e6011949d9c459
+run 2 a3-15: starting
+run 2 a3-15: abstained 1.04s 83642a5b09ee4b5ea727a7a12b55f73b
+run 2 a3-16: starting
+run 2 a3-16: answered 1.69s 039d3a7ddf5748ed972b9456da280fce
+run 2 a3-17: starting
+run 2 a3-17: answered 1.53s 3b2493cbc1144f0e955fab95a7f62266
+run 2 a3-18: starting
+run 2 a3-18: answered 2.11s 1e28a76399b74851b5435542f17aecf5
+run 2 a3-19: starting
+run 2 a3-19: answered 1.32s eb8cff42fbe3476b9cce23081e390397
+run 2 a3-20: starting
+run 2 a3-20: answered 1.36s 6fdafbb61814427b9ac605590a8f172e
+run 2 a3-21: starting
+run 2 a3-21: abstained 0.68s 44c9566002974b36bed8c199da165e1c
+run 2 a3-22: starting
+run 2 a3-22: abstained 0.04s a91bb7d2bfec4fba96adcf06a2f71d41
+run 2 a3-23: starting
+run 2 a3-23: abstained 0.03s c08a3d90753e4482b6b9ab11f6cd6db3
+run 2 a3-24: starting
+run 2 a3-24: abstained 0.04s 7515d32a02d6486f9a3adc07f0fc2e81
+run 2 a3-25: starting
+run 2 a3-25: abstained 0.03s 52d2438f02d7407dabd67b739c6b270e
+
+Three-level summary (25 queries, 2 run(s), seed 4032)
+Module
+  paraphrase_cosine_mean        0.8434406888004966
+  unrelated_cosine_mean         0.3533912645690132
+  cosine_gap                    0.4900494242314834
+  embedding_ms_per_chunk        12.936654749992726
+  embedding_repeat_max_delta    0.0
+Retrieval
+  recall@3                      0.725
+  recall@5                      0.725
+  mrr                           0.8
+  ndcg@5                        0.7419720789148188
+End to end
+  faithfulness                  0.53125
+  abstention_correctness        1.0
+  citation_validity             1.0
+  latency_p50_seconds           1.27128612599995
+  latency_p95_seconds           2.260003174099711
+  answerable_answer_rate        0.8500000000000001
+Noise delta, run 1: {'recall@3': 0.050000000000000044, 'recall@5': 0.050000000000000044, 'mrr': 0.04999999999999993, 'ndcg@5': 0.050000000000000044}
+Results: /results/evaluation-candidate-20261128T153410Z-e1feeae0.json
+GATE FAIL: recall@5 0.7250 requires >= 0.9300
+evaluation Job exit status: 1
+faseeh@rahbar:/d/SCD A3/rahbar$ k rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+

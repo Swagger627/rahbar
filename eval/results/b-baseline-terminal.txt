@@ -1,2 +1,125 @@
-job.batch/ragops-eval-baseline-1795239341 created
-kubectl --context rahbar -n rahbar-a3 logs job/ragops-eval-baseline-1795239341
+job.batch/ragops-eval-baseline-1795878485 created
+kubectl --context rahbar -n rahbar-a3 logs job/ragops-eval-baseline-1795878485
+run 1 a3-01: starting
+run 1 a3-01: abstained after retry 6.86s db0fa83792de4950b6cd01ea667bc7f2
+run 1 a3-02: starting
+run 1 a3-02: answered 1.68s c566f70d98be4602a46d467a7fcb4f0c
+run 1 a3-03: starting
+run 1 a3-03: answered 2.41s 6bf1c1d110ef469b828f5c83e65f5975
+run 1 a3-04: starting
+run 1 a3-04: answered 1.79s 3ecb6dd9cd5442809dc4591e30517eb1
+run 1 a3-05: starting
+run 1 a3-05: answered 2.75s 80db54ab83d44da1a358bc76aa715748
+run 1 a3-06: starting
+run 1 a3-06: answered after retry 17.77s 16fa4e8a10d2401ebce7da8c7f353e9a
+run 1 a3-07: starting
+run 1 a3-07: answered after retry 8.28s 5a78027b9891477d8fb47d2aed976e53
+run 1 a3-08: starting
+run 1 a3-08: answered after retry 6.58s 635217d7fffa40c1b9de3befef2ff88b
+run 1 a3-09: starting
+run 1 a3-09: answered after retry 3.78s 3643e0f731604597907139056893be70
+run 1 a3-10: starting
+run 1 a3-10: answered 2.48s 0c27a7b91ea642edb1dd91d862983fb6
+run 1 a3-11: starting
+run 1 a3-11: answered 1.95s 5e5c4aba051a496cb004f35fe4a6a12e
+run 1 a3-12: starting
+run 1 a3-12: answered 1.65s 644837e2981a4f0193558a44d3ee1b08
+run 1 a3-13: starting
+run 1 a3-13: answered 1.50s b3cf5ac8106b4fd79fe240fabaf7e763
+run 1 a3-14: starting
+run 1 a3-14: answered 1.71s 44470e54052a49a79a0a1723750aeecc
+run 1 a3-15: starting
+run 1 a3-15: abstained 1.33s 2e7fd66e4fbe4c27862270979a94bb8e
+run 1 a3-16: starting
+run 1 a3-16: answered after retry 6.50s 6a29305a5ff64fb9b900f18cb93c0ec5
+run 1 a3-17: starting
+run 1 a3-17: abstained 1.16s 0832d9b036c44e629bacd9bf128473d3
+run 1 a3-18: starting
+run 1 a3-18: answered 2.46s a2d026874fe84d619f6fdc17c6054804
+run 1 a3-19: starting
+run 1 a3-19: answered 2.18s 8dccbdc6c77849ed83698d854afe9aed
+run 1 a3-20: starting
+run 1 a3-20: fallback 8.86s 296147f5e4564cf4b6e93801446b200a
+run 1 a3-21: starting
+run 1 a3-21: abstained 1.35s 3fbe2262637e44e89fd6238b9c8e5ab6
+run 1 a3-22: starting
+run 1 a3-22: abstained 0.09s 3af1538f93cc4ee7be179941111830d9
+run 1 a3-23: starting
+run 1 a3-23: abstained 0.05s c8a07cdefa8040bdabfbaba632151b3e
+run 1 a3-24: starting
+run 1 a3-24: abstained 0.06s d5f8b4b610bb471b9d70bd6bb3f9bb76
+run 1 a3-25: starting
+run 1 a3-25: abstained 0.08s 10fb57a079004959bb2cbb23734a7706
+run 2 a3-01: starting
+run 2 a3-01: abstained after retry 5.77s 5bf4f1d01cc74d018ce8b0f78e6acf20
+run 2 a3-02: starting
+run 2 a3-02: answered 1.79s 47620fb460684618917153b6e421c148
+run 2 a3-03: starting
+run 2 a3-03: answered 2.39s 74899653d05a41c1bf34100a2bfb1956
+run 2 a3-04: starting
+run 2 a3-04: answered 2.29s b8dfa45a357b43b784329466e3b85b6f
+run 2 a3-05: starting
+run 2 a3-05: answered 2.45s b47d7f3337154c6483cc387ea388cbf4
+run 2 a3-06: starting
+run 2 a3-06: answered after retry 18.47s 09576f0def44427c89265f76cc4dfcd0
+run 2 a3-07: starting
+run 2 a3-07: answered after retry 7.37s 6f4f790a3fb74162880df60ee94213f1
+run 2 a3-08: starting
+run 2 a3-08: answered after retry 6.04s 86c39c29db1040689072102f7c263d5d
+run 2 a3-09: starting
+run 2 a3-09: answered after retry 5.42s cb421eb71f054e7a95ee84f94ee73709
+run 2 a3-10: starting
+run 2 a3-10: answered 2.86s 9e8eeff6ddcb42aca66b7f7672945382
+run 2 a3-11: starting
+run 2 a3-11: answered 1.90s ada65453e47145e29578d3e6668e614b
+run 2 a3-12: starting
+run 2 a3-12: answered 1.64s 3e1758940c79466dbe869d31e1b8e5ac
+run 2 a3-13: starting
+run 2 a3-13: answered 1.69s 9c4b3e097b5d4610a1250ca2b8dbc417
+run 2 a3-14: starting
+run 2 a3-14: answered 1.69s 61e9865bea8c4e648c86ce93d461a7df
+run 2 a3-15: starting
+run 2 a3-15: abstained 1.32s 28936adb5b9f41f2abfcb5002cec0123
+run 2 a3-16: starting
+run 2 a3-16: answered after retry 6.34s 04b1984b529a4b88a44056df1abfb653
+run 2 a3-17: starting
+run 2 a3-17: abstained 1.02s 848ecc1a850d405e9e980e2018d6a795
+run 2 a3-18: starting
+run 2 a3-18: answered 2.85s da899ce642654cb885ff74d6d6aea659
+run 2 a3-19: starting
+run 2 a3-19: answered 2.04s 0ef12d65df2f4b8e9f15390ad9f5f75c
+run 2 a3-20: starting
+run 2 a3-20: fallback 9.00s 7c5a4d485a5b48e5ab21716d57cefceb
+run 2 a3-21: starting
+run 2 a3-21: abstained 1.16s c897d52ae5a2415cbecab823ee0c3b5a
+run 2 a3-22: starting
+run 2 a3-22: abstained 0.07s b094981ac732480f97826acbe489de44
+run 2 a3-23: starting
+run 2 a3-23: abstained 0.06s 1baaa8578f094e64af094fb2e9a0e5ba
+run 2 a3-24: starting
+run 2 a3-24: abstained 0.06s 4001e7d9f04746e9b08fc633f5776a0a
+run 2 a3-25: starting
+run 2 a3-25: abstained 0.07s 29094ed416e94518a95898f7288d7ea1
+
+Three-level summary (25 queries, 2 run(s), seed 4032)
+Module
+  paraphrase_cosine_mean        0.8434406888004966
+  unrelated_cosine_mean         0.3533912645690132
+  cosine_gap                    0.4900494242314834
+  embedding_ms_per_chunk        16.86660981249588
+  embedding_repeat_max_delta    0.0
+Retrieval
+  recall@3                      0.925
+  recall@5                      0.95
+  mrr                           0.8833333333333334
+  ndcg@5                        0.868268460400594
+End to end
+  faithfulness                  0.5
+  abstention_correctness        1.0
+  citation_validity             1.0
+  latency_p50_seconds           1.9979218505000063
+  latency_p95_seconds           8.708129061699854
+  answerable_answer_rate        0.8
+Noise delta, run 1: {'recall@3': -0.050000000000000044, 'recall@5': -0.07499999999999996, 'mrr': 0.008333333333333193, 'ndcg@5': -0.01974989380720249}
+Results: /results/evaluation-baseline-20261128T151127Z-f865a8cb.json
+GATE PASS

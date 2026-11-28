@@ -1,0 +1,156 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 8498.0
+python_gc_objects_collected_total{generation="1"} 1168.0
+python_gc_objects_collected_total{generation="2"} 20.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 223.0
+python_gc_collections_total{generation="1"} 20.0
+python_gc_collections_total{generation="2"} 1.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.033224192e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.06594304e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79587987915e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 3.38
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 16.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP rahbar_requests_total HTTP requests
+# TYPE rahbar_requests_total counter
+rahbar_requests_total{path="/healthz",status="200"} 19.0
+rahbar_requests_total{path="/readyz",status="200"} 36.0
+rahbar_requests_total{path="/api/ask",status="200"} 6.0
+# HELP rahbar_requests_created HTTP requests
+# TYPE rahbar_requests_created gauge
+rahbar_requests_created{path="/healthz",status="200"} 1.7958798834576578e+09
+rahbar_requests_created{path="/readyz",status="200"} 1.795879884167575e+09
+rahbar_requests_created{path="/api/ask",status="200"} 1.7958801514061358e+09
+# HELP rahbar_cache_lookups_total Semantic cache lookups
+# TYPE rahbar_cache_lookups_total counter
+rahbar_cache_lookups_total{result="miss"} 2.0
+rahbar_cache_lookups_total{result="hit"} 1.0
+# HELP rahbar_cache_lookups_created Semantic cache lookups
+# TYPE rahbar_cache_lookups_created gauge
+rahbar_cache_lookups_created{result="miss"} 1.7958802234913964e+09
+rahbar_cache_lookups_created{result="hit"} 1.7958802404135008e+09
+# HELP rahbar_request_seconds HTTP request latency
+# TYPE rahbar_request_seconds histogram
+rahbar_request_seconds_bucket{le="0.05",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="0.1",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="0.25",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="0.5",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="1.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="2.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="5.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="10.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="30.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="60.0",path="/healthz"} 19.0
+rahbar_request_seconds_bucket{le="+Inf",path="/healthz"} 19.0
+rahbar_request_seconds_count{path="/healthz"} 19.0
+rahbar_request_seconds_sum{path="/healthz"} 0.019586246000017127
+rahbar_request_seconds_bucket{le="0.05",path="/readyz"} 35.0
+rahbar_request_seconds_bucket{le="0.1",path="/readyz"} 35.0
+rahbar_request_seconds_bucket{le="0.25",path="/readyz"} 35.0
+rahbar_request_seconds_bucket{le="0.5",path="/readyz"} 35.0
+rahbar_request_seconds_bucket{le="1.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="2.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="5.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="10.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="30.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="60.0",path="/readyz"} 36.0
+rahbar_request_seconds_bucket{le="+Inf",path="/readyz"} 36.0
+rahbar_request_seconds_count{path="/readyz"} 36.0
+rahbar_request_seconds_sum{path="/readyz"} 1.1076368120016014
+rahbar_request_seconds_bucket{le="0.05",path="/api/ask"} 1.0
+rahbar_request_seconds_bucket{le="0.1",path="/api/ask"} 2.0
+rahbar_request_seconds_bucket{le="0.25",path="/api/ask"} 3.0
+rahbar_request_seconds_bucket{le="0.5",path="/api/ask"} 3.0
+rahbar_request_seconds_bucket{le="1.0",path="/api/ask"} 3.0
+rahbar_request_seconds_bucket{le="2.0",path="/api/ask"} 6.0
+rahbar_request_seconds_bucket{le="5.0",path="/api/ask"} 6.0
+rahbar_request_seconds_bucket{le="10.0",path="/api/ask"} 6.0
+rahbar_request_seconds_bucket{le="30.0",path="/api/ask"} 6.0
+rahbar_request_seconds_bucket{le="60.0",path="/api/ask"} 6.0
+rahbar_request_seconds_bucket{le="+Inf",path="/api/ask"} 6.0
+rahbar_request_seconds_count{path="/api/ask"} 6.0
+rahbar_request_seconds_sum{path="/api/ask"} 4.441729497999859
+# HELP rahbar_request_seconds_created HTTP request latency
+# TYPE rahbar_request_seconds_created gauge
+rahbar_request_seconds_created{path="/healthz"} 1.7958798834576802e+09
+rahbar_request_seconds_created{path="/readyz"} 1.7958798841675959e+09
+rahbar_request_seconds_created{path="/api/ask"} 1.7958801514065313e+09
+# HELP rahbar_retrieval_seconds Embedding the question and searching Chroma
+# TYPE rahbar_retrieval_seconds histogram
+rahbar_retrieval_seconds_bucket{le="0.01"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.025"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.05"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.1"} 5.0
+rahbar_retrieval_seconds_bucket{le="0.25"} 5.0
+rahbar_retrieval_seconds_bucket{le="0.5"} 5.0
+rahbar_retrieval_seconds_bucket{le="1.0"} 5.0
+rahbar_retrieval_seconds_bucket{le="2.0"} 5.0
+rahbar_retrieval_seconds_bucket{le="5.0"} 5.0
+rahbar_retrieval_seconds_bucket{le="+Inf"} 5.0
+rahbar_retrieval_seconds_count 5.0
+rahbar_retrieval_seconds_sum 0.34741493400088075
+# HELP rahbar_retrieval_seconds_created Embedding the question and searching Chroma
+# TYPE rahbar_retrieval_seconds_created gauge
+rahbar_retrieval_seconds_created 1.7958798817525911e+09
+# HELP rahbar_generation_seconds The model call(s) for one answer
+# TYPE rahbar_generation_seconds histogram
+rahbar_generation_seconds_bucket{le="0.25"} 0.0
+rahbar_generation_seconds_bucket{le="0.5"} 0.0
+rahbar_generation_seconds_bucket{le="1.0"} 0.0
+rahbar_generation_seconds_bucket{le="2.0"} 3.0
+rahbar_generation_seconds_bucket{le="5.0"} 3.0
+rahbar_generation_seconds_bucket{le="10.0"} 3.0
+rahbar_generation_seconds_bucket{le="30.0"} 3.0
+rahbar_generation_seconds_bucket{le="60.0"} 3.0
+rahbar_generation_seconds_bucket{le="120.0"} 3.0
+rahbar_generation_seconds_bucket{le="+Inf"} 3.0
+rahbar_generation_seconds_count 3.0
+rahbar_generation_seconds_sum 3.9112298339996414
+# HELP rahbar_generation_seconds_created The model call(s) for one answer
+# TYPE rahbar_generation_seconds_created gauge
+rahbar_generation_seconds_created 1.7958798817526221e+09
+# HELP rahbar_answers_total Answers by outcome
+# TYPE rahbar_answers_total counter
+rahbar_answers_total{outcome="answered"} 3.0
+rahbar_answers_total{outcome="abstained"} 2.0
+# HELP rahbar_answers_created Answers by outcome
+# TYPE rahbar_answers_created gauge
+rahbar_answers_created{outcome="answered"} 1.795880151403177e+09
+rahbar_answers_created{outcome="abstained"} 1.7958802235676713e+09
+# HELP rahbar_generation_retries_total Model replies rejected once and retried
+# TYPE rahbar_generation_retries_total counter
+rahbar_generation_retries_total 0.0
+# HELP rahbar_generation_retries_created Model replies rejected once and retried
+# TYPE rahbar_generation_retries_created gauge
+rahbar_generation_retries_created 1.795879881752726e+09
+# HELP rahbar_llm_tokens_total LLM tokens
+# TYPE rahbar_llm_tokens_total counter
+rahbar_llm_tokens_total{direction="in"} 2471.0
+rahbar_llm_tokens_total{direction="out"} 270.0
+# HELP rahbar_llm_tokens_created LLM tokens
+# TYPE rahbar_llm_tokens_created gauge
+rahbar_llm_tokens_created{direction="in"} 1.795880151401011e+09
+rahbar_llm_tokens_created{direction="out"} 1.7958801514010293e+09
