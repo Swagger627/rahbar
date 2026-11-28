@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 from reportlab.graphics.shapes import Drawing, Line, Rect, String
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import (
@@ -41,6 +41,80 @@ styles.add(ParagraphStyle("ReportBody", fontName="Helvetica", fontSize=9.3, lead
 styles.add(ParagraphStyle("ReportCell", fontName="Helvetica", fontSize=8.2, leading=10.7,
                           textColor=colors.black, splitLongWords=True))
 styles.add(ParagraphStyle("ReportHeader", parent=styles["ReportCell"], fontName="Helvetica-Bold"))
+styles.add(ParagraphStyle("CoverUni", fontName="Helvetica-Bold", fontSize=15, leading=19,
+                          alignment=TA_CENTER, textColor=colors.black))
+styles.add(ParagraphStyle("CoverLine", fontName="Helvetica", fontSize=11.5, leading=15,
+                          alignment=TA_CENTER, textColor=colors.black))
+styles.add(ParagraphStyle("CoverTitle", fontName="Helvetica-Bold", fontSize=26, leading=31,
+                          alignment=TA_CENTER, textColor=colors.black))
+styles.add(ParagraphStyle("CoverSub", fontName="Helvetica-Oblique", fontSize=11.5, leading=15,
+                          alignment=TA_CENTER, textColor=colors.HexColor("#333333")))
+styles.add(ParagraphStyle("CoverLabel", fontName="Helvetica-Bold", fontSize=11, leading=14,
+                          alignment=TA_CENTER, textColor=colors.black))
+styles.add(ParagraphStyle("CoverCell", fontName="Helvetica", fontSize=11, leading=14, alignment=TA_CENTER))
+styles.add(ParagraphStyle("CoverCellHead", fontName="Helvetica-Bold", fontSize=11, leading=14,
+                          alignment=TA_CENTER))
+LOGOS: list[Path] = []
+SUBMITTED_TO = "Peer Sami Ullah"
+SUBMITTED_ON = "28 November 2026"
+
+
+def cover_page(student: str, second: str) -> list[Any]:
+    """Title page: logos, institution, course, title, members, instructor and date."""
+    flow: list[Any] = [Spacer(1, 4)]
+    logos = []
+    for path in LOGOS:
+        if path.exists():
+            logo = Image(str(path))
+            scale = 62 / logo.imageHeight
+            logo.drawWidth, logo.drawHeight = logo.imageWidth * scale, 62
+            logos.append(logo)
+    if logos:
+        row = Table([logos], colWidths=[160] * len(logos), hAlign="CENTER")
+        row.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+        flow += [row, Spacer(1, 16)]
+    rule = Table([[""]], colWidths=[400], rowHeights=[1], hAlign="CENTER")
+    rule.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, -1), 0.8, colors.black)]))
+    members = [[Paragraph("Name", styles["CoverCellHead"]), Paragraph("Roll number", styles["CoverCellHead"])]]
+    for part in (student, second):
+        name, _, roll = part.partition(" / ")
+        members.append([Paragraph(escape(name), styles["CoverCell"]), Paragraph(escape(roll), styles["CoverCell"])])
+    member_table = Table(members, colWidths=[200, 140], hAlign="CENTER")
+    member_table.setStyle(TableStyle([
+        ("BOX", (0, 0), (-1, -1), 0.7, colors.black),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.black),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E8E8E8")),
+        ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    flow += [
+        Paragraph("National University of Computer &amp; Emerging Sciences", styles["CoverUni"]),
+        Spacer(1, 3),
+        Paragraph("FAST School of Computing, Islamabad Campus", styles["CoverLine"]),
+        Paragraph("Department of Software Engineering", styles["CoverLine"]),
+        Spacer(1, 30), rule, Spacer(1, 22),
+        Paragraph("Software Construction and Development (CS4032)", styles["CoverLabel"]),
+        Spacer(1, 4),
+        Paragraph("Assignment 03  &#8212;  RAGOps", styles["CoverLine"]),
+        Spacer(1, 26),
+        Paragraph("Operating RAHBAR with RAGOps", styles["CoverTitle"]),
+        Spacer(1, 10),
+        Paragraph("Verified ingestion, three-level testing, release gating, traceability and "
+                  "controlled rollout on Kubernetes", styles["CoverSub"]),
+        Spacer(1, 22), rule, Spacer(1, 40),
+        Paragraph("Submitted by", styles["CoverLabel"]),
+        Spacer(1, 8),
+        member_table,
+        Spacer(1, 30),
+        Paragraph("Submitted to", styles["CoverLabel"]),
+        Spacer(1, 4),
+        Paragraph(escape(SUBMITTED_TO), styles["CoverLine"]),
+        Spacer(1, 26),
+        Paragraph(f"Fall 2026  &#183;  {SUBMITTED_ON}", styles["CoverLine"]),
+        Spacer(1, 6),
+        Paragraph("Repository: github.com/Swagger627/rahbar (branch codex/assignment-03)", styles["CoverSub"]),
+    ]
+    return flow
 
 
 def read_all(glob: str) -> list[dict[str, Any]]:
@@ -213,6 +287,16 @@ def add_appendix(body: list[Any], screenshots: Path | None) -> None:
         body.extend([para(f"{label}  /  {title}", "ReportSub"), para(steps), para(command, "ReportCell"),
                      Spacer(1, 6)])
         body.extend(screenshot_box(label, shot))
+
+
+def cover_decor(canvas: Any, doc: Any) -> None:
+    """A plain double border on the title page, no running header or page number."""
+    width, height = doc.pagesize
+    canvas.setStrokeColor(colors.black)
+    canvas.setLineWidth(1.2)
+    canvas.rect(28, 28, width - 56, height - 56)
+    canvas.setLineWidth(0.4)
+    canvas.rect(33, 33, width - 66, height - 66)
 
 
 def page_decor(canvas: Any, doc: Any) -> None:
@@ -440,19 +524,14 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
     ]
 
     body = [
-        para("Operating RAHBAR with RAGOps", "ReportTitle"),
-        para("Assignment 03 (RAGOps) report  /  Software Construction and Development, CS4032  /  Fall 2026",
-             "ReportSub"),
-        para("FAST-NUCES Islamabad, Department of Software Engineering"),
-        table([["Member", "Roll number"],
-               *[[part.split(" / ")[0], part.split(" / ")[1] if " / " in part else "To be added"]
-                 for part in (student, second)]], [300, 207]),
-        Spacer(1, 6),
-        para(f"Repository: https://github.com/Swagger627/rahbar  (branch codex/assignment-03{REF}). "
+        *cover_page(student, second),
+        PageBreak(),
+        para("Overview", "ReportSection"),
+        para("RAGOps extends the existing FAST-NUCES document assistant with verified ingestion, "
+             "versioned retrieval sources, traceable answers, and tests that control release. "
+             f"Repository: https://github.com/Swagger627/rahbar (branch codex/assignment-03{REF}). "
              "All numbers below come from runs of our own pipeline on our local minikube cluster; the result "
              "files are committed under eval/results/ and traces/."),
-        para("RAGOps extends the existing FAST-NUCES document assistant with verified ingestion, "
-             "versioned retrieval sources, traceable answers, and tests that control release."),
         para("Figure 3 mapped to the implementation", "ReportSub"),
         table([
             ["Lifecycle stage", "RAHBAR behavior and implementation", "Remaining scope"],
@@ -692,7 +771,7 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
     out.parent.mkdir(parents=True, exist_ok=True)
     document = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=43, rightMargin=43,
                                  topMargin=55, bottomMargin=51, title="RAHBAR Assignment 03")
-    document.build(body, onFirstPage=page_decor, onLaterPages=page_decor)
+    document.build(body, onFirstPage=cover_decor, onLaterPages=page_decor)
 
 
 def main() -> None:
@@ -703,9 +782,15 @@ def main() -> None:
     parser.add_argument("--second", default="[Teammate name] / [Teammate roll number, if applicable]")
     parser.add_argument("--reviews", type=Path, help="optional student answer review JSONL keyed by trace ID")
     parser.add_argument("--ref", default="", help="optional text after the branch name, e.g. ', commit abc1234'")
+    parser.add_argument("--logo", type=Path, action="append", default=[],
+                        help="cover-page logo image; repeat for several, shown left to right")
+    parser.add_argument("--submitted-to", default="Peer Sami Ullah")
+    parser.add_argument("--date", default="28 November 2026")
     args = parser.parse_args()
-    global REF
+    global REF, SUBMITTED_TO, SUBMITTED_ON
     REF = args.ref
+    LOGOS.extend(args.logo)
+    SUBMITTED_TO, SUBMITTED_ON = args.submitted_to, args.date
     render(args.out, args.screenshots, args.student, args.second, args.reviews)
 
 
