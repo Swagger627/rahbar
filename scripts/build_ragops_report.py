@@ -132,8 +132,9 @@ CAPTURES = (
      "The rahbar-a3 namespace after the runs: Deployments, StatefulSet, Services, PVCs, ConfigMaps, "
      "the CronJob and completed Jobs."),
     ("F2a", "Logs of a completed ingestion Job",
-     'k logs "$INGEST_JOB"',
-     "A completed ingestion Job: per-document verification and the final index update summary."),
+     "k logs job/ingest-candidate-1795880243",
+     "A completed ingestion Job (Batch A restaged after the Batch B trace tests): per-document "
+     "verification, then the index update. The removed Batch B documents are left with 0 chunks."),
     ("F2b", "Logs of a completed evaluation Job",
      "k logs job/ragops-eval-baseline-1795878485",
      "The completed baseline evaluation Job, from the first question to the summary and gate."),
@@ -639,7 +640,7 @@ def render(out: Path, appendix: Path | None, student: str, second: str, reviews:
     else:
         body.append(para("Resource measurements pending."))
     body.extend([
-        PageBreak(),
+        Spacer(1, 10),
         para("G  /  Reflection and contributions", "ReportSection"),
         para("Which verification check caught the most?", "ReportSub"),
         para(f"Uniqueness caught the most planted faults. It marked {sum(not row['checks']['uniqueness']['pass'] and 'duplicate' in row['checks']['uniqueness']['reason'] for row in batch_b.get('documents', []))} duplicate inputs in the selected Batch B report. "

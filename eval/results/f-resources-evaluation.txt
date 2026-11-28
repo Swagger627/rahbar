@@ -333,3 +333,17 @@ api-fddcc8c9-xkwkj               api      3m           75Mi
 chroma-0                         chroma   2m           82Mi            
 ragops-artifacts                 files    1m           5Mi             
 redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 47 2026-11-28T20:41:44.0986420+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-4nckk   api      3m           71Mi            
+api-fddcc8c9-xkwkj               api      3m           76Mi            
+chroma-0                         chroma   2m           82Mi            
+ragops-artifacts                 files    1m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           4Mi             
+--- sample 48 2026-11-28T20:42:44.2870216+05:00 ---
+POD                              NAME     CPU(cores)   MEMORY(bytes)   
+api-candidate-7767c8899b-4nckk   api      3m           71Mi            
+api-fddcc8c9-xkwkj               api      3m           76Mi            
+chroma-0                         chroma   2m           82Mi            
+ragops-artifacts                 files    0m           4Mi             
+redis-7f8448bb6b-t4pwb           redis    8m           3Mi             
